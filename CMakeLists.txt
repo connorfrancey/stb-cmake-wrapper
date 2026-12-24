@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.5...3.31)
 project(stb-cmake-wrapper)
 
 function(add_stb_library library_name)
@@ -19,13 +19,13 @@ function(add_stb_library library_name)
     ${target_name}
     PUBLIC
       stb
+      stb/deprecated # image_resize and sprintf moved here upstream
   )
   add_library(stb::${library_name} ALIAS stb-${library_name})
 endfunction()
 
 set(libraries
 
-  # vorbis This is a .c file for some reason?
   hexwave
   image
   truetype
@@ -51,3 +51,9 @@ set(libraries
 foreach(library ${libraries})
   add_stb_library(${library})
 endforeach()
+
+# stb_vorbis.c is the implementation itself; consumers include it as a header via STB_VORBIS_HEADER_ONLY
+add_library(stb-vorbis stb/stb_vorbis.c)
+target_compile_definitions(stb-vorbis INTERFACE STB_VORBIS_HEADER_ONLY)
+target_include_directories(stb-vorbis PUBLIC stb)
+add_library(stb::vorbis ALIAS stb-vorbis)
