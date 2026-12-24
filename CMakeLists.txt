@@ -49,11 +49,18 @@ set(libraries
 )
 
 foreach(library ${libraries})
-  add_stb_library(${library})
+  string(TOUPPER ${library} uppercase_library_name)
+  option(STB_WITH_${uppercase_library_name} "Build the stb::${library} target" ON)
+  if(STB_WITH_${uppercase_library_name})
+    add_stb_library(${library})
+  endif()
 endforeach()
 
-# stb_vorbis.c is the implementation itself; consumers include it as a header via STB_VORBIS_HEADER_ONLY
-add_library(stb-vorbis stb/stb_vorbis.c)
-target_compile_definitions(stb-vorbis INTERFACE STB_VORBIS_HEADER_ONLY)
-target_include_directories(stb-vorbis PUBLIC stb)
-add_library(stb::vorbis ALIAS stb-vorbis)
+option(STB_WITH_VORBIS "Build the stb::vorbis target" ON)
+if(STB_WITH_VORBIS)
+  # stb_vorbis.c is the implementation itself; consumers include it as a header via STB_VORBIS_HEADER_ONLY
+  add_library(stb-vorbis stb/stb_vorbis.c)
+  target_compile_definitions(stb-vorbis INTERFACE STB_VORBIS_HEADER_ONLY)
+  target_include_directories(stb-vorbis PUBLIC stb)
+  add_library(stb::vorbis ALIAS stb-vorbis)
+endif()

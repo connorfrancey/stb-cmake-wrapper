@@ -10,8 +10,19 @@ target_link_libraries(YOUR_TARGET PUBLIC stb::image)
 ```
 
 ### Adding the wrapper to your project
-1. Via [CPM](https://github.com/cpm-cmake/CPM.cmake): simply add `CPMAddPackage("gh:ovis-games/stb-cmake-wrapper@0.1")` to your cmake script.
+1. Via [CPM](https://github.com/cpm-cmake/CPM.cmake): simply add `CPMAddPackage("gh:connorfrancey/stb-cmake-wrapper#main")` to your cmake script.
 2. Via git submodules: add a submodule to your repository and add `add_subdirectory(path/to/stb-cmake-wrapper)`. Alternatively you can also copy and paste the content of this repository instead of using git submodules.
+
+### Options
+Every library target is built by default. To skip one, turn off its option, named `STB_WITH_<LIBRARY>` in upper case, e.g. `-DSTB_WITH_TRUETYPE=OFF`, or with CPM:
+```cmake
+CPMAddPackage(
+  NAME stb-cmake-wrapper
+  GITHUB_REPOSITORY connorfrancey/stb-cmake-wrapper
+  GIT_TAG main
+  OPTIONS "STB_WITH_TRUETYPE OFF"
+)
+```
 
 ### Library support
 This list gives an overview of the currently supported libraries.
